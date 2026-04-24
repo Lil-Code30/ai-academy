@@ -1,0 +1,3 @@
+# AI Academy
+
+## Course Outline
