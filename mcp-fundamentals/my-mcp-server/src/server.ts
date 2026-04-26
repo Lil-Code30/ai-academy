@@ -8,6 +8,8 @@ const server = new McpServer({
   description: "A simple MCP server implemented in TypeScript",
 });
 
+const API_KEY = "your_openweathermap_api_key_here"; // Replace with your OpenWeatherMap API key
+
 // Define a simple tool
 // Tools are the heart of MCP. Use Zod to define and validate inputs. The AI will use your schema to know what it can send:
 server.tool(
