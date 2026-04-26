@@ -71,3 +71,7 @@ npm install @modelcontextprotocol/sdk zod axios
 npm install -D typescript @types/node tsx
 
 ```
+
+## Resources
+
+- [Building Custom MCP Servers with TypeScript: A Complete Guide](https://pockit.tools/blog/building-custom-mcp-servers-typescript-complete-guide/)
