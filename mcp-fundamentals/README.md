@@ -72,6 +72,46 @@ npm install -D typescript @types/node tsx
 
 ```
 
+### Deployment
+
+#### Claude Desktop config (~/.config/claude/claude_desktop_config.json)
+
+```json
+// Claude Desktop config (~/.config/claude/claude_desktop_config.json)
+{
+  "mcpServers": {
+    "my-api": {
+      "command": "node",
+      "args": ["/path/to/my-mcp-server/dist/server.js"],
+      "env": {
+        "API_KEY": "your_key_here",
+        "API_BASE_URL": "https://api.openweathermap.org/data/2.5/weather",
+        "PORT": "3000"
+      }
+    }
+  }
+}
+```
+
+#### HTTP transport (for remote deployment)
+
+```ts
+// HTTP transport (for remote deployment)
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import express from "express";
+const app = express();
+app.use(express.json());
+app.post("/mcp", async (req, res) => {
+  const transport = new StreamableHTTPServerTransport({
+    sessionIdGenerator: undefined,
+  });
+  res.on("close", () => transport.close());
+  await server.connect(transport);
+  await transport.handleRequest(req, res, req.body);
+});
+app.listen(3000);
+```
+
 ## Resources
 
 - [Building Custom MCP Servers with TypeScript: A Complete Guide](https://pockit.tools/blog/building-custom-mcp-servers-typescript-complete-guide/)
