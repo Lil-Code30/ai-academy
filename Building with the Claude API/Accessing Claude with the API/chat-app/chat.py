@@ -19,4 +19,8 @@ message = client.messages.create(
     ]
 )
 
+# The complete reponse output
 print(message)
+
+# Just the message output
+print(message.content[0].text)
